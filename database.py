@@ -101,3 +101,32 @@ def reject_request(db_file, number):
 
 def all_showings(db_file):
     return query_all(db_file, "SELECT * FROM showings")
+
+
+def property_status_report(db_file):
+    """Count properties by status."""
+    return query_all(
+        db_file,
+        "SELECT status, COUNT(*) AS properties FROM properties "
+        "GROUP BY status ORDER BY status",
+    )
+
+
+def set_property_price(db_file, property_id, price):
+    """Update the price of one property."""
+    change(
+        db_file,
+        "UPDATE properties SET price = ? WHERE property_id = ?",
+        (price, property_id),
+    )
+
+
+def property_ids(db_file):
+    """Return property IDs for the staff form."""
+    rows = query_all(db_file, "SELECT property_id FROM properties ORDER BY property_id")
+    return [row["property_id"] for row in rows]
+
+
+def list_properties(db_file):
+    """Return all property listings."""
+    return query_all(db_file, "SELECT * FROM properties ORDER BY property_id")

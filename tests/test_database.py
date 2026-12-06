@@ -49,3 +49,23 @@ def test_reject_request(tmp_path):
     assert database.find_request(db, number)["status"] == "rejected"
     assert database.find_showing(db, "S101")["showing_time"] == "14:00"
     assert "already rejected" in database.approve_request(db, number)
+
+
+def test_property_status_report(tmp_path):
+    db = make_db(tmp_path)
+    report = database.property_status_report(db)
+    counts = {row["status"]: row["properties"] for row in report}
+    assert sum(counts.values()) == 5
+    assert counts["available"] >= 2
+
+
+def test_set_property_price(tmp_path):
+    db = make_db(tmp_path)
+    database.set_property_price(db, "P101", 360000.00)
+    assert database.find_property(db, "P101")["price"] == 360000.00
+
+
+def test_price_update_leaves_other_properties(tmp_path):
+    db = make_db(tmp_path)
+    database.set_property_price(db, "P101", 360000.00)
+    assert database.find_property(db, "P102")["price"] == 425000.00
