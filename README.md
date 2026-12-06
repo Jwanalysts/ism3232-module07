@@ -1,6 +1,6 @@
 # Real Estate Support Agent
 
-<!-- Demo video link will be added after recording. -->
+[![Demo video](https://img.youtube.com/vi/deTxxbLK9rA/0.jpg)](https://www.youtube.com/watch?v=deTxxbLK9rA)
 
 ## What it does
 
