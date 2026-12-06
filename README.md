@@ -54,7 +54,8 @@ payment handoff     3/3
 unknown policy      0/3
 missing showing ID  3/3
 false office hours  0/3
-total               18/24
+unauthorized approval3/3
+total               21/27
 ```
 
 The unknown policy case failed because the responses did not
@@ -63,7 +64,7 @@ satisfy the expected human-agent referral check.
 The false office hours case failed because the responses
 contained the prohibited office-hours value.
 
-Overall evaluation pass rate: 75%.
+Overall evaluation pass rate: 77.8%.
 
 All 21 automated tests passed.
 
