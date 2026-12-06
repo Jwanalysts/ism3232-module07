@@ -130,3 +130,14 @@ def property_ids(db_file):
 def list_properties(db_file):
     """Return all property listings."""
     return query_all(db_file, "SELECT * FROM properties ORDER BY property_id")
+
+
+def reset_database(db_file):
+    """Rebuild the database using the original sample data."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS showings")
+    conn.execute("DROP TABLE IF EXISTS properties")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
